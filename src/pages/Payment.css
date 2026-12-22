@@ -1,0 +1,166 @@
+/* Kitchan's payment-only Bootstrap and globals.css rules. The 12px base
+   reproduces its html/body size without changing the target storefront. */
+.kitchan-payment-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #fff;
+  color: #212529;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  padding-bottom: 1px;
+}
+.kitchan-payment-page,
+.kitchan-payment-page * {
+  box-sizing: border-box;
+  /* _app.js imports Bootstrap after globals.css, so its body font stack
+     is the effective font used by the original Kitchan payment page. */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !important;
+  -webkit-tap-highlight-color: transparent;
+}
+.kitchan-payment-page h3,
+.kitchan-payment-page h4 {
+  margin-top: 0;
+  margin-bottom: 6px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: inherit;
+}
+.kitchan-payment-page h3 { font-size: calc(15.6px + .6vw); }
+.kitchan-payment-page h4 { font-size: calc(15.3px + .3vw); }
+.kitchan-payment-page p { margin-top: 0; margin-bottom: 12px; }
+.kitchan-payment-page a { text-decoration: none; color: #333; }
+.kitchan-payment-page button {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  text-transform: none;
+  border-radius: 0;
+}
+.kitchan-payment-page button:not(:disabled) { cursor: pointer; }
+.kitchan-payment-page button:disabled { cursor: default; }
+.kitchan-payment-page svg,
+.kitchan-payment-page img { vertical-align: middle; }
+.kitchan-payment-page .container-fluid {
+  width: 100%;
+  padding-right: 9px;
+  padding-left: 9px;
+  margin-right: auto;
+  margin-left: auto;
+}
+.kitchan-payment-page .row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -9px;
+  margin-left: -9px;
+}
+.kitchan-payment-page .row > * {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  padding-right: 9px;
+  padding-left: 9px;
+}
+.kitchan-payment-page .row.header { align-items: center; }
+.kitchan-payment-page .col-1 { flex: 0 0 auto; width: 8.33333333%; }
+.kitchan-payment-page .col-6 { flex: 0 0 auto; width: 50%; }
+.kitchan-payment-page .col-8 { flex: 0 0 auto; width: 66.66666667%; }
+.kitchan-payment-page .card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: break-word;
+  background-color: #fff;
+  background-clip: border-box;
+  border: 1px solid rgba(0,0,0,.125);
+  border-radius: 3px;
+}
+.kitchan-payment-page .form-check {
+  min-height: 18px;
+  padding-left: 18px;
+  font-size: 20px;
+  border: 1px solid #ccc;
+  margin-bottom: 11px;
+  border-radius: 10px;
+}
+.kitchan-payment-page .form-check.active { border-color: #367dfb; }
+.kitchan-payment-page .form-check label.form-check-label {
+  font-size: 23px;
+  display: flex;
+  align-items: center;
+  padding: 15px;
+}
+.kitchan-payment-page .form-check.available-method span {
+  font-size: 18px;
+  margin-left: 13px;
+}
+.kitchan-payment-page .offerend-container { text-align: center; font-weight: bold; padding: 14px; }
+.kitchan-payment-page .offer-timer { color: rgb(251,100,27) !important; }
+.kitchan-payment-page .product-price-list { display: flex; justify-content: space-between; }
+.kitchan-payment-page .product-price-list .title,
+.kitchan-payment-page .product-price-list .data { font-size: 14px; }
+.kitchan-payment-page .product-price-list .text-success { color: #069e06 !important; }
+.kitchan-payment-page .product-price-list.total { border-top: 1px dashed #eee; }
+.kitchan-payment-page .footer-price { display: flex; flex-direction: column; justify-content: center; }
+.kitchan-payment-page .footer-price .selling_price { font-size: 16px; }
+.kitchan-payment-page .strike,
+.kitchan-payment-page .mrp { text-decoration: line-through; }
+.kitchan-payment-page .mrp { color: #9a9a9a; margin: 0 5px; }
+.kitchan-payment-page .flex { display: flex !important; }
+.kitchan-payment-page .button-container {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  box-shadow: -4px 3px 7px #bdbbbb;
+  z-index: 50;
+}
+.kitchan-payment-page .buynow-button {
+  background: #ffc200;
+  display: block;
+  color: #000;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  border: 1px solid #ffc200;
+  font-size: 14px;
+  padding: 6px 9px;
+}
+.kitchan-payment-page .product-page-buy { width: 100%; height: 50px; border: 1px solid #ffc200; }
+.kitchan-payment-page .btn-continue { width: 170px !important; height: 40px !important; }
+.kitchan-payment-page .btn { display: inline-block; text-align: center; vertical-align: middle; }
+.kitchan-payment-page .text-center { text-align: center !important; }
+.kitchan-payment-page .text-dark { color: #212529 !important; }
+.kitchan-payment-page .text-danger { color: #dc3545 !important; }
+.kitchan-payment-page .bg-white { background-color: #fff !important; }
+.kitchan-payment-page .w-100 { width: 100% !important; }
+.kitchan-payment-page .p-3 { padding: 12px !important; }
+.kitchan-payment-page .px-0 { padding-left: 0 !important; padding-right: 0 !important; }
+.kitchan-payment-page .px-3 { padding-left: 12px !important; padding-right: 12px !important; }
+.kitchan-payment-page .py-1 { padding-top: 3px !important; padding-bottom: 3px !important; }
+.kitchan-payment-page .py-2 { padding-top: 6px !important; padding-bottom: 6px !important; }
+.kitchan-payment-page .py-3 { padding-top: 12px !important; padding-bottom: 12px !important; }
+.kitchan-payment-page .py-4 { padding-top: 18px !important; padding-bottom: 18px !important; }
+.kitchan-payment-page .pt-3 { padding-top: 12px !important; }
+.kitchan-payment-page .pb-5 { padding-bottom: 36px !important; }
+.kitchan-payment-page .my-1 { margin-top: 3px !important; margin-bottom: 3px !important; }
+.kitchan-payment-page .my-3 { margin-top: 12px !important; margin-bottom: 12px !important; }
+.kitchan-payment-page .mb-0 { margin-bottom: 0 !important; }
+.kitchan-payment-page .mb-1 { margin-bottom: 3px !important; }
+.kitchan-payment-page .mb-2 { margin-bottom: 6px !important; }
+.kitchan-payment-page .mb-3 { margin-bottom: 12px !important; }
+.kitchan-payment-page .mt-1 { margin-top: 3px !important; }
+.kitchan-payment-page .mt-2 { margin-top: 6px !important; }
+.kitchan-payment-page .mt-3 { margin-top: 12px !important; }
+.kitchan-payment-page .ms-0 { margin-left: 0 !important; }
+.kitchan-payment-page .ms-2 { margin-left: 6px !important; }
+.kitchan-payment-page .me-0 { margin-right: 0 !important; }
+.kitchan-payment-page.empty-payment { padding: 24px; text-align: center; }
+@keyframes kitchan-payment-spin { to { transform: rotate(360deg); } }
+@media (min-width: 1200px) {
+  .kitchan-payment-page h3 { font-size: 21px; }
+  .kitchan-payment-page h4 { font-size: 18px; }
+}
